@@ -1,0 +1,6 @@
+{
+  "name": "Kokurikuler RDM Pro",
+  "description": "Generator Perencanaan, Asesmen, dan Deskripsi Kokurikuler Rapor Digital Madrasah (RDM) terintegrasi Kurikulum Berbasis Cinta (KBC) dan 8 Dimensi Profil Lulusan (DPL) tingkat Madrasah Ibtidaiyah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
