@@ -63,7 +63,15 @@ export default function App() {
         body: JSON.stringify(input),
       });
 
-      const data = await response.json();
+      const rawText = await response.text();
+      let data: Record<string, any> = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        throw new Error(
+          `Server mengembalikan respons non-JSON (status ${response.status}). Silakan coba lagi beberapa saat lagi.`,
+        );
+      }
       if (!response.ok) {
         throw new Error(data.error || 'Gagal menyusun rancangan kokurikuler.');
       }
@@ -121,7 +129,15 @@ export default function App() {
         }),
       });
 
-      const data = await response.json();
+      const rawText = await response.text();
+      let data: Record<string, any> = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        throw new Error(
+          `Server mengembalikan respons non-JSON (status ${response.status}). Silakan coba lagi beberapa saat lagi.`,
+        );
+      }
       if (!response.ok) {
         throw new Error(data.error || 'Gagal membuat kegiatan otomatis.');
       }

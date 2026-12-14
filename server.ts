@@ -21,6 +21,8 @@ const ai = new GoogleGenAI({
 
 const SYSTEM_INSTRUCTION = `Anda adalah ahli kurikulum madrasah, pengembang pembelajaran mendalam, ahli Kurikulum Berbasis Cinta (KBC), dan penyusun deskripsi penilaian kokurikuler Rapor Digital Madrasah (RDM) tingkat Madrasah Ibtidaiyah (MI).
 
+CATATAN ISTILAH WAJIB: "RDM" adalah singkatan resmi dari Rapor Digital Madrasah (aplikasi rapor Kementerian Agama RI). Deskripsi RDM adalah narasi capaian individu peserta didik pada rapor, BUKAN istilah lain.
+
 Gunakan bahasa Indonesia yang baku, sederhana, mendidik, konkret, dan sesuai karakteristik perkembangan peserta didik MI kelas 1–6.
 
 LANDASAN 8 DIMENSI PROFIL LULUSAN (DPL):
@@ -314,11 +316,11 @@ Pastikan:
 
       const response = await withRetry(() =>
         ai.models.generateContent({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-3.5-flash-lite',
           contents: userPrompt,
           config: {
             systemInstruction: SYSTEM_INSTRUCTION,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
             responseMimeType: 'application/json',
             responseSchema: PLAN_RESPONSE_SCHEMA,
           },
@@ -373,11 +375,11 @@ Sertakan lengkap: nama kegiatan, tema, ringkasan bentuk aktivitas (suggestedActi
 
       const response = await withRetry(() =>
         ai.models.generateContent({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-3.5-flash-lite',
           contents: prompt,
           config: {
             systemInstruction: SYSTEM_INSTRUCTION,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
             responseMimeType: 'application/json',
             responseSchema: PLAN_RESPONSE_SCHEMA,
           },
@@ -425,11 +427,11 @@ Aturan WAJIB:
 
       const response = await withRetry(() =>
         ai.models.generateContent({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-3.5-flash-lite',
           contents: prompt,
           config: {
             systemInstruction: SYSTEM_INSTRUCTION,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
             responseMimeType: 'application/json',
             responseSchema: {
               type: Type.OBJECT,

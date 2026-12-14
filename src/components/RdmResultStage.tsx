@@ -132,7 +132,15 @@ export const RdmResultStage: React.FC<RdmResultStageProps> = ({
           kbcTerpilih: plan.kbcTerpilih,
         }),
       });
-      const data = await res.json();
+      const rawText = await res.text();
+      let data: { description?: string; error?: string } = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        throw new Error(
+          `Server mengembalikan respons non-JSON (status ${res.status}). Silakan coba lagi.`,
+        );
+      }
       if (!res.ok) {
         throw new Error(data.error || 'Gagal menyesuaikan deskripsi siswa.');
       }
